@@ -15,7 +15,8 @@ export function useSystemInfo(interval: number = 2000, onData?: (data: SystemInf
 
     function connect() {
       if (cancelled) return;
-      const es = new EventSource(`/api/system-info?interval=${interval}`);
+      const apiBase = import.meta.env.VITE_API_BASE_URL || "";
+      const es = new EventSource(`${apiBase}/api/system-info?interval=${interval}`);
       esRef.current = es;
 
       es.onopen = () => { if (!cancelled) setConnected(true); };

@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://excess-ginnie-finh22fff-636644eb.koyeb.app/api/:path*"
+    }
+  ]
+}
